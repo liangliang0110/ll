@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程思政元素分布图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#fff;font-family:'Microsoft YaHei','PingFang SC','SimHei',sans-serif;
+  display:flex;justify-content:center;padding:40px 30px;
+}
+.container{max-width:1100px;width:100%}
+h2{text-align:center;font-size:20px;color:#1a3a5c;letter-spacing:2px;margin-bottom:4px}
+.sub{text-align:center;font-size:12px;color:#8aa;margin-bottom:28px}
+
+/* ===== Table layout ===== */
+.table{width:100%;border-collapse:collapse}
+.table th{
+  padding:10px 14px;font-size:13px;letter-spacing:1px;
+  color:#fff;font-weight:bold;text-align:center;
+}
+.table td{padding:10px 14px;font-size:13px;text-align:center;vertical-align:middle}
+
+/* Column widths */
+.col-stage{width:12%}
+.col-knowledge{width:22%}
+.col-integration{width:30%}
+.col-outcome{width:18%}
+.col-brief{width:18%}
+
+/* Header */
+.th-stage{background:#2c3e50}
+.th-knowledge{background:#1f6f8b}
+.th-integration{background:#e67e22}
+.th-outcome{background:#27ae60}
+.th-brief{background:#8e44ad}
+
+/* Row colors */
+.row-activate td{background:#fafcfd}
+.row-inquiry td{background:#f8fafc}
+.row-practice td{background:#fafcfd}
+.row-summary td{background:#f8fafc}
+
+/* Stage cell */
+.stage-name{
+  display:inline-block;padding:5px 14px;border-radius:4px;
+  color:#fff;font-size:13px;font-weight:bold;letter-spacing:1px;
+}
+.bg-activate{background:#1a5276}
+.bg-inquiry{background:#1f6f8b}
+.bg-practice{background:#27ae60}
+.bg-summary{background:#2c3e50}
+
+/* Knowledge tag */
+.know-tag{
+  display:inline-block;padding:3px 10px;border-radius:3px;
+  background:#e8f4f8;color:#1f6f8b;font-size:12px;
+  margin:2px 3px;font-weight:bold;
+}
+
+/* Integration item */
+.int-item{color:#d35400;font-weight:bold;font-size:13px;line-height:1.5}
+.int-arrow{color:#bbb;margin:0 6px;font-size:12px}
+
+/* Outcome tag */
+.out-tag{
+  display:inline-block;padding:3px 10px;border-radius:10px;
+  font-size:11px;font-weight:bold;margin:2px 3px;
+}
+.tag-red{background:#fde8e8;color:#c0392b}
+.tag-blue{background:#dbeafe;color:#1e40af}
+.tag-orange{background:#fef3c7;color:#b45309}
+.tag-green{background:#d1fae5;color:#065f46}
+.tag-purple{background:#ede9fe;color:#6b21a8}
+.tag-teal{background:#ccfbf1;color:#0f766e}
+.tag-slate{background:#e2e8f0;color:#334155}
+
+/* Brief description */
+.brief-text{font-size:11px;color:#777;line-height:1.5}
+
+/* Separator between inquiry rows */
+.inquiry-sep td{border-bottom:1px dashed #dde;padding:0}
+
+/* Print */
+@media print{
+  body{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h2>课程思政元素分布图</h2>
+  <div class="sub">《坚持以军事安全为保障》——"盐溶于水"式思政融入设计</div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="th-stage col-stage">教学环节</th>
+        <th class="th-knowledge col-knowledge">对应知识点</th>
+        <th class="th-integration col-integration">思政融入点</th>
+        <th class="th-outcome col-outcome">育人目标</th>
+        <th class="th-brief col-brief">融入说明</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- 情境激活 -->
+      <tr class="row-activate">
+        <td><span class="stage-name bg-activate">情境激活</span></td>
+        <td>
+          <span class="know-tag">军事安全的保底地位</span>
+        </td>
+        <td>
+          <span class="int-item">甲午之耻</span>
+          <span class="int-arrow">→</span>
+          <span class="int-item">深蓝之盾</span>
+        </td>
+        <td>
+          <span class="out-tag tag-red">民族情感唤醒</span>
+        </td>
+        <td>
+          <span class="brief-text">AI穿越微电影<br>唤醒军士生身份认同</span>
+        </td>
+      </tr>
+
+      <!-- 战位探究 - row 1 -->
+      <tr class="row-inquiry">
+        <td rowspan="4"><span class="stage-name bg-inquiry">战位探究</span></td>
+        <td>
+          <span class="know-tag">党对军队绝对领导</span>
+          <br><small style="color:#999">党的领导是灵魂</small>
+        </td>
+        <td>
+          <span class="int-item">苏联"军队非党化"亡党亡国</span>
+          <br>
+          <span class="int-item">西柏坡电报 ↔ 全军驰援武汉</span>
+        </td>
+        <td>
+          <span class="out-tag tag-blue">制度自信</span>
+          <span class="out-tag tag-blue">组织认同</span>
+        </td>
+        <td>
+          <span class="brief-text">正反案例对比<br>三重逻辑讲透<br>"党指挥枪"</span>
+        </td>
+      </tr>
+
+      <!-- 战位探究 - row 2 -->
+      <tr class="row-inquiry">
+        <td>
+          <span class="know-tag">能战方能止战</span>
+          <br><small style="color:#999">备战打仗是核心</small>
+        </td>
+        <td>
+          <span class="int-item">抗美援朝"以战止战"</span>
+          <br>
+          <span class="int-item">近代中国"多米诺骨牌"</span>
+        </td>
+        <td>
+          <span class="out-tag tag-orange">历史担当</span>
+          <span class="out-tag tag-orange">忧患意识</span>
+        </td>
+        <td>
+          <span class="brief-text">两难设问<br>正反案例驱动<br>辩证思维养成</span>
+        </td>
+      </tr>
+
+      <!-- 战位探究 - row 3 -->
+      <tr class="row-inquiry">
+        <td>
+          <span class="know-tag">军事安全风险挑战</span>
+          <br><small style="color:#999">三大风险交织叠加</small>
+        </td>
+        <td>
+          <span class="int-item">"联合利剑"演习</span>
+          <br>
+          <span style="font-size:11px;color:#888">台海紧张 → 国际博弈 → 战争形态变革</span>
+        </td>
+        <td>
+          <span class="out-tag tag-purple">战略思维</span>
+          <span class="out-tag tag-purple">使命意识</span>
+        </td>
+        <td>
+          <span class="brief-text">一个热点击穿三维<br>"从事件看结构"<br>分析方法示范</span>
+        </td>
+      </tr>
+
+      <!-- 战位探究 - row 4 -->
+      <tr class="row-inquiry">
+        <td>
+          <span class="know-tag">军事治理与一体化战略</span>
+          <br><small style="color:#999">治理是筋骨·融合是生态</small>
+        </td>
+        <td>
+          <span class="int-item">《军士暂行条例》出台</span>
+          <br>
+          <span style="font-size:11px;color:#888">成长路径有法可依·制度化晋升</span>
+        </td>
+        <td>
+          <span class="out-tag tag-teal">职业认同</span>
+          <span class="out-tag tag-teal">规则意识</span>
+        </td>
+        <td>
+          <span class="brief-text">宏观战略→中观组织<br>→微观个人成长<br>小切口回应大关切</span>
+        </td>
+      </tr>
+
+      <!-- 战位砺兵 -->
+      <tr class="row-practice">
+        <td><span class="stage-name bg-practice">战位砺兵</span></td>
+        <td>
+          <span class="know-tag">维护军事安全的四条途径</span>
+        </td>
+        <td>
+          <span class="int-item">军事民主会</span>
+          <br>
+          <span style="font-size:11px;color:#888">铸魂·胜战·治军·融合<br>四战斗小组 认领任务</span>
+        </td>
+        <td>
+          <span class="out-tag tag-green">民主参与</span>
+          <span class="out-tag tag-green">主体意识</span>
+        </td>
+        <td>
+          <span class="brief-text">我军"三大民主"传统<br>在课堂中的活态实践<br>隐性诠释制度优势</span>
+        </td>
+      </tr>
+
+      <!-- 战位讲评 -->
+      <tr class="row-summary">
+        <td><span class="stage-name bg-summary">战位讲评</span></td>
+        <td>
+          <span class="know-tag">国家安全能力体系</span>
+        </td>
+        <td>
+          <span class="int-item">课堂 → 战场</span>
+        </td>
+        <td>
+          <span class="out-tag tag-slate">身份认同</span>
+          <span class="out-tag tag-slate">行动决心</span>
+        </td>
+        <td>
+          <span class="brief-text">回扣核心悬念<br>"今天叫课堂<br>明天叫战场"</span>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

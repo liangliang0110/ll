@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>教学效果验证</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#fff;font-family:'Microsoft YaHei','PingFang SC','SimHei',sans-serif;
+  display:flex;justify-content:center;padding:20px 12px;
+}
+.container{max-width:760px;width:100%}
+h2{text-align:center;font-size:16px;color:#1a3a5c;letter-spacing:2px;margin-bottom:4px}
+.sub{text-align:center;font-size:11px;color:#8aa;margin-bottom:14px}
+
+.charts-row{display:flex;gap:14px;margin-bottom:14px}
+.chart-box{flex:1;background:#fafcfd;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.06);padding:8px 4px}
+.chart-title{text-align:center;font-size:12px;font-weight:bold;color:#1a3a5c;margin-bottom:2px;letter-spacing:1px}
+.chart{width:100%;height:300px}
+
+@media print{body{padding:4px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>教学效果验证 · 三维目标达成分析</h2>
+  <div class="sub">课前前测 vs 课后后测数据对比 · 知识/能力/素质目标达成度</div>
+
+  <div class="charts-row">
+    <!-- Chart 1: 知识目标 -->
+    <div class="chart-box">
+      <div class="chart-title">知识目标 · 前测→后测正确率对比</div>
+      <div id="chart-knowledge" class="chart"></div>
+    </div>
+    <!-- Chart 2: 三维达成度总览 -->
+    <div class="chart-box">
+      <div class="chart-title">三维目标达成度雷达图</div>
+      <div id="chart-radar" class="chart"></div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <!-- Chart 3: 能力 & 素质 -->
+    <div class="chart-box">
+      <div class="chart-title">能力目标 · 四组课后任务质量评估</div>
+      <div id="chart-ability" class="chart"></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">素质目标 · 学生表达层级分布</div>
+      <div id="chart-quality" class="chart"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Chart 1: 知识目标 - 前测vs后测对比
+(function(){
+  var c = echarts.init(document.getElementById('chart-knowledge'));
+  c.setOption({
+    tooltip:{trigger:'axis'},
+    legend:{bottom:2,textStyle:{fontSize:10},data:['前测','后测']},
+    grid:{left:'18%',right:'8%',top:12,bottom:36},
+    xAxis:{type:'value',max:100,axisLabel:{color:'#888',fontSize:10,formatter:'{value}%'},splitLine:{lineStyle:{color:'#eee'}}},
+    yAxis:{type:'category',
+      data:['军委主席\n负责制定位','新质战斗力\n与生产力关系','军事安全\n保底地位','总体国家安全\n观基本表述'],
+      axisLabel:{color:'#1a3a5c',fontSize:10,fontWeight:'bold'},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {name:'前测',type:'bar',data:[42,55,85,88],itemStyle:{color:'#bbb',borderRadius:[0,3,3,0]},barWidth:10,label:{show:true,position:'right',fontSize:10,color:'#999',formatter:'{c}%'}},
+      {name:'后测',type:'bar',data:[78,76,94,95],itemStyle:{color:'#1f6f8b',borderRadius:[0,3,3,0]},barWidth:10,label:{show:true,position:'right',fontSize:10,color:'#1f6f8b',fontWeight:'bold',formatter:'{c}%'}}
+    ]
+  });
+})();
+
+// Chart 2: 三维目标雷达
+(function(){
+  var c = echarts.init(document.getElementById('chart-radar'));
+  c.setOption({
+    radar:{
+      center:['50%','54%'],radius:'60%',
+      axisName:{color:'#1a3a5c',fontSize:11,fontWeight:'bold'},
+      indicator:[
+        {name:'知识掌握\n准确度',max:100},
+        {name:'风险研判\n分析力',max:100},
+        {name:'课程-战位\n对能力',max:100},
+        {name:'军事民主\n参与度',max:100},
+        {name:'政治信念\n坚定度',max:100},
+        {name:'身份认同\n内化度',max:100}
+      ],
+      axisLine:{lineStyle:{color:'#ddd'}},
+      splitArea:{areaStyle:{color:['#fafcfd','#f0f4f8']}}
+    },
+    series:[{
+      type:'radar',
+      data:[{
+        value:[82,78,85,88,90,85],
+        name:'目标达成度',
+        areaStyle:{color:'rgba(31,111,139,.12)'},
+        lineStyle:{color:'#1f6f8b',width:2},
+        itemStyle:{color:'#1f6f8b'},
+        symbol:'circle',symbolSize:6
+      }]
+    }]
+  });
+})();
+
+// Chart 3: 能力目标 - 四组任务质量
+(function(){
+  var c = echarts.init(document.getElementById('chart-ability'));
+  c.setOption({
+    tooltip:{trigger:'axis'},
+    legend:{bottom:2,textStyle:{fontSize:9},data:['真实度','逻辑性','完整度']},
+    grid:{left:'16%',right:'8%',top:12,bottom:36},
+    xAxis:{type:'value',max:5,axisLabel:{color:'#888',fontSize:10},splitLine:{lineStyle:{color:'#eee'}}},
+    yAxis:{type:'category',
+      data:['铸魂组\n七日日志','胜战组\n课表即战表','治军组\n治理提案','融合组\n融合图鉴'],
+      axisLabel:{color:'#1a3a5c',fontSize:10,fontWeight:'bold'},axisLine:{show:false},axisTick:{show:false}},
+    series:[
+      {name:'真实度',type:'bar',data:[4.5,4.2,4.3,4.6],itemStyle:{color:'#1f6f8b',borderRadius:[0,2,2,0]},barWidth:8,label:{show:true,position:'right',fontSize:9,color:'#1f6f8b'}},
+      {name:'逻辑性',type:'bar',data:[4.0,4.3,4.0,4.2],itemStyle:{color:'#27ae60',borderRadius:[0,2,2,0]},barWidth:8,label:{show:true,position:'right',fontSize:9,color:'#27ae60'}},
+      {name:'完整度',type:'bar',data:[4.2,4.0,4.0,4.3],itemStyle:{color:'#e67e22',borderRadius:[0,2,2,0]},barWidth:8,label:{show:true,position:'right',fontSize:9,color:'#e67e22'}}
+    ]
+  });
+})();
+
+// Chart 4: 素质目标 - 学生表达层级
+(function(){
+  var c = echarts.init(document.getElementById('chart-quality'));
+  c.setOption({
+    tooltip:{trigger:'item'},
+    legend:{bottom:2,textStyle:{fontSize:10}},
+    series:[{
+      type:'pie',radius:['42%','68%'],center:['50%','48%'],
+      itemStyle:{borderRadius:3,borderColor:'#fff',borderWidth:2},
+      label:{color:'#555',fontSize:10,formatter:'{b}\n{d}%'},
+      data:[
+        {value:6,name:'个人化情境表达',itemStyle:{color:'#27ae60'}},
+        {value:8,name:'理解后重新表述',itemStyle:{color:'#1f6f8b'}},
+        {value:4,name:'教材语言复述',itemStyle:{color:'#e67e22'}},
+        {value:2,name:'未提交/空泛',itemStyle:{color:'#ccc'}}
+      ]
+    }]
+  });
+})();
+
+window.addEventListener('resize',function(){
+  ['chart-knowledge','chart-radar','chart-ability','chart-quality'].forEach(function(id){
+    var dom=document.getElementById(id);if(dom){var c=echarts.getInstanceByDom(dom);if(c)c.resize();}
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280,initial-scale=1">
+<title>砺剑组 · 学生问题清单</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 1280px; height: 720px;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: linear-gradient(135deg, #111f14 0%, #1a2f21 50%, #0d1f14 100%);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.card {
+  width: 1220px; height: 690px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(140,170,140,0.25);
+  border-radius: 12px;
+  padding: 32px 42px 28px;
+  position: relative;
+}
+.card::before {
+  content: ""; position: absolute; top: -1px; left: 40px; right: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(120,180,130,0.6), transparent);
+}
+.header {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 6px;
+}
+.icon-badge {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, #1a6b2a, #27ae60);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: #fff;
+}
+.title {
+  font-size: 36px; font-weight: 700; color: #b8d8b0;
+  letter-spacing: 2px;
+}
+.subtitle {
+  font-size: 18px; color: rgba(160,200,140,0.55);
+  margin-left: 10px; letter-spacing: 1px;
+}
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(140,180,140,0.4), transparent);
+  margin: 12px 0 16px;
+}
+.grid {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
+  height: 540px;
+}
+.q-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(140,170,140,0.15);
+  border-radius: 8px;
+  padding: 14px 22px;
+  display: flex; align-items: center; gap: 14px;
+}
+.q-text {
+  font-size: 22px; line-height: 1.5; color: #cdd6df;
+  flex: 1;
+}
+.q-text .highlight {
+  color: #8ec97e;
+  font-weight: 600;
+}
+.q-name {
+  font-size: 22px; color: rgba(160,200,140,0.5);
+  white-space: nowrap;
+}
+.corner-decor {
+  position: absolute; bottom: 20px; right: 42px;
+  width: 60px; height: 60px;
+  border-right: 1px solid rgba(140,180,140,0.1);
+  border-bottom: 1px solid rgba(140,180,140,0.1);
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="header">
+    <div class="icon-badge">&#9876;</div>
+    <div>
+      <span class="title">砺剑组 · 学生问题清单</span>
+      <span class="subtitle">军事素养维度</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div class="grid">
+    <div class="q-block">
+      <div class="q-text">"天天3000米、引体向上、蛇形跑——我练得再狠，将来上舰也是修飞机电子设备的，又不是去当陆战队员。体能对我一个<span class="highlight">'技术兵'</span>真的这么重要吗？"</div>
+      <div class="q-name">—— 张宸昊</div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-text">"我们的体能数据比普通大学生强太多了，在军士生里也算中等偏上。<span class="highlight">'够用'</span>就行了吧？为什么每次都往极限冲？"</div>
+      <div class="q-name">—— 王哲</div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-text">"现在打仗靠的是无人机、人工智能、电子对抗。我引体向上从5个拉到10个，对打赢一场现代化战争，<span class="highlight">到底有多大贡献？</span>"</div>
+      <div class="q-name">—— 高靖昊</div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-text">"说<span class="highlight">'准备打才可能不必打'</span>，可我身边已经入伍的师兄，到了部队也就是站岗、训练、擦装备，没见谁真打仗了。天天喊'备战'，真的能用上吗？"</div>
+      <div class="q-name">—— 关轶升</div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-text">"军事运动会我拼了、队列会操我上了、奖牌也拿了。但比赛是比赛，打仗是打仗——<span class="highlight">队列走得齐、拳打得响，就等于能打赢吗？</span>"</div>
+      <div class="q-name">—— 李小翔</div>
+    </div>
+  </div>
+
+  <div class="corner-decor"></div>
+</div>
+</body>
+</html>

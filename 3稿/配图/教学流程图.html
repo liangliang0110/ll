@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>教学流程图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#f8f9fa;font-family:'Microsoft YaHei','PingFang SC','SimHei',sans-serif;
+  display:flex;justify-content:center;padding:20px 12px;
+}
+.container{max-width:780px;width:100%;position:relative}
+.arrow-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10}
+.table{width:100%;border-collapse:separate;border-spacing:4px 3px}
+
+/* Title */
+.title-cell{
+  text-align:center;padding:4px 0 10px;
+  font-size:16px;font-weight:bold;color:#1a3a5c;letter-spacing:3px;
+}
+
+/* Section headers */
+.sec-hd{
+  padding:7px 10px;font-size:13px;color:#fff;font-weight:bold;
+  letter-spacing:2px;text-align:center;border-radius:6px;
+}
+.hd-implement{background:#1a5276}
+.hd-difficulty{background:#e67e22}
+.hd-evaluation{background:#8e44ad}
+
+/* Stage badge - pill shape */
+.stage-pill{
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 6px;border-radius:10px;
+  color:#fff;font-size:15px;font-weight:bold;letter-spacing:3px;
+  writing-mode:vertical-lr;margin:0 auto;
+}
+.pill-pre{background:#7eaac8;min-height:60px}
+.pill-mid{background:#3da5b8;min-height:280px}
+.pill-post{background:#5dba90;min-height:60px}
+
+/* Content cells */
+.cell-link{
+  text-align:center;font-weight:bold;font-size:12px;color:#1a3a5c;
+  padding:8px 8px;border-radius:6px;line-height:1.6;
+}
+.cell-task{
+  color:#333;font-size:13px;padding:6px 8px;border-radius:6px;line-height:1.6;
+}
+
+.cell-link{border:1px solid #d0d8e0}
+.cell-task{border:1px solid #d0d8e0}
+.cell-diff{
+  color:#555;font-size:12px;padding:8px 10px;border-radius:6px;line-height:1.8;
+}
+.cell-eval{
+  color:#555;font-size:12px;padding:8px 10px;border-radius:6px;line-height:1.8;
+}
+
+/* Row light backgrounds */
+.r-pre .cell-link{background:#eef2f7}
+.r-pre .cell-task{background:#eef2f7}
+.r-s1 .cell-link{background:#f6f8fb}
+.r-s1 .cell-task{background:#f6f8fb}
+.r-s2 .cell-link{background:#eef3f7}
+.r-s2 .cell-task{background:#eef3f7}
+.r-s3 .cell-link{background:#f6f8fb}
+.r-s3 .cell-task{background:#f6f8fb}
+.r-s4 .cell-link{background:#eef3f7}
+.r-s4 .cell-task{background:#eef3f7}
+.r-post .cell-link{background:#eef6f1}
+.r-post .cell-task{background:#eef6f1}
+
+.r-diff .cell-diff{background:#fef9f3}
+.r-eval .cell-eval{background:#faf8fc}
+
+/* Arrow */
+.arrow{color:#e67e22;font-size:11px}
+
+/* Eval tag */
+.eval-tag{
+  display:block;padding:4px 10px;border-radius:12px;
+  font-size:12px;font-weight:bold;margin-bottom:4px;text-align:center;
+}
+.et-diag{background:#dbeafe;color:#1e40af}
+.et-proc{background:#fef3c7;color:#b45309}
+.et-sum{background:#d1fae5;color:#065f46}
+.et-grow{background:#ede9fe;color:#6b21a8}
+
+/* Divider */
+.hr{border:none;border-top:1px dashed #ddd;margin:5px 0}
+
+/* Vertex pill - for 环节 labels inside 课中 */
+.vertex-label{
+  display:inline-block;padding:2px 10px;border-radius:10px;
+  background:#1a527620;color:#1a5276;font-size:11px;font-weight:bold;
+  margin-bottom:2px;
+}
+
+@media print{body{background:#fff;padding:4px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <table class="table">
+
+    <!-- Title -->
+    <tr>
+      <td class="title-cell" colspan="5">教学实施流程</td>
+    </tr>
+
+    <!-- Section headers -->
+    <tr>
+      <th class="sec-hd hd-implement" colspan="3">教学实施过程</th>
+      <th class="sec-hd hd-difficulty" style="width:25%">教学重难点</th>
+      <th class="sec-hd hd-evaluation" style="width:21%">全过程评价</th>
+    </tr>
+
+    <!-- 课前 -->
+    <tr class="r-pre">
+      <td style="width:7%;vertical-align:middle;padding:4px">
+        <div class="stage-pill pill-pre">课<br>前<br>预<br>学</div>
+      </td>
+      <td class="cell-link" style="width:13%">发布任务<br>AI诊断</td>
+      <td class="cell-task" style="width:28%">微课学习新知<br>前测诊断学情</td>
+      <td class="cell-diff r-diff" rowspan="6">
+        <div style="border:1.5px dashed #e0c8a0;border-radius:5px;padding:10px 10px;margin-bottom:8px">
+          <strong style="color:#d35400;font-size:13px">▼ 突破教学重点</strong><br>
+          <span style="font-size:12px">党对军队绝对领导是维护军事安全的根本所在</span><br>
+          <span style="background:#fef3e0;padding:2px 6px;border-radius:3px;font-size:12px">战位探究·强军之道</span>
+          <span style="font-size:11px;color:#999">（三重逻辑+正反案例+时空坐标）</span>
+        </div>
+        <div style="border:1.5px dashed #e0c8a0;border-radius:5px;padding:10px 10px">
+          <strong style="color:#d35400;font-size:13px">▼ 攻破教学难点</strong><br>
+          <span style="font-size:12px">将宏观国家安全战略转化为军士生个人战位行动</span><br>
+          <span style="background:#dce8f2;padding:2px 6px;border-radius:3px;font-size:12px">战位探究·三级链接</span><br>
+          <span style="background:#dce8f2;padding:2px 6px;border-radius:3px;font-size:12px">战位砺兵·军事民主会</span>
+          <span style="font-size:11px;color:#999">（宏观→中观→微观 + 身边即战位任务）</span>
+        </div>
+      </td>
+      <td class="cell-eval r-eval" rowspan="6">
+        <span class="eval-tag et-diag">诊断性评价</span>
+        <span>AI前测+困惑词云，定位认知起点</span>
+        <hr class="hr">
+        <span class="eval-tag et-proc">过程性评价</span>
+        <span>弹幕互动+小组汇报，方案制发展示</span>
+        <hr class="hr">
+        <span class="eval-tag et-grow">增值性评价</span>
+        <span>前测→后测对比，个体成长可视化追踪</span>
+        <hr class="hr">
+        <span class="eval-tag et-sum">总结性评价</span>
+        <span>课后任务+跨组互评，档案袋汇总</span>
+        <hr class="hr">
+        <span style="font-size:10px;color:#888">闭环：前测基线→过程数据→后测对比→增量报告</span>
+      </td>
+    </tr>
+
+    <!-- 环节一 -->
+    <tr class="r-s1">
+      <td style="vertical-align:middle;padding:4px" rowspan="4">
+        <div class="stage-pill pill-mid">课<br>中<br>探<br>究</div>
+      </td>
+      <td class="cell-link">情境激活<br>设疑导入</td>
+      <td class="cell-task">微电影唤醒身份认同<br>头脑风暴激活思维</td>
+    </tr>
+
+    <!-- 环节二 -->
+    <tr class="r-s2">
+      <td class="cell-link">战位探究<br>讲授新课</td>
+      <td class="cell-task">三重逻辑讲透<strong style="color:#d35400">科学内涵</strong><br>剥洋葱法研判<strong style="color:#d35400">风险挑战</strong><br>架构贯通探明<strong style="color:#d35400">途径方法</strong></td>
+    </tr>
+
+    <!-- 环节三 -->
+    <tr class="r-s3">
+      <td class="cell-link">战位砺兵<br>分组研讨</td>
+      <td class="cell-task">军事民主会分组研讨<br>四战斗小组制发方案</td>
+    </tr>
+
+    <!-- 环节四 -->
+    <tr class="r-s4">
+      <td class="cell-link">战位讲评<br>总结升华</td>
+      <td class="cell-task">回扣悬念揭晓答案<br>梳理框架战场升华</td>
+    </tr>
+
+    <!-- 课后 -->
+    <tr class="r-post">
+      <td style="vertical-align:middle;padding:4px">
+        <div class="stage-pill pill-post">课<br>后<br>延<br>伸</div>
+      </td>
+      <td class="cell-link">一步延伸<br>跨组互评</td>
+      <td class="cell-task">课后任务深化实践<br>互评分享汇编入档</td>
+      <td class="cell-diff r-diff" style="color:#ccc;text-align:center">—</td>
+      <td class="cell-eval r-eval" style="color:#ccc;text-align:center">—</td>
+    </tr>
+
+  </table>
+
+  <svg class="arrow-svg" viewBox="0 0 780 500" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <marker id="arrowhead-orange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#e67e22"/>
+      </marker>
+      <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#9ebdd0"/>
+      </marker>
+    </defs>
+    <path d="M 430 235 C 400 235, 380 225, 350 225"
+          stroke="#e67e22" stroke-width="1.5" fill="none"
+          stroke-dasharray="5 3" marker-end="url(#arrowhead-orange)"/>
+    <path d="M 430 370 C 400 370, 380 290, 350 280"
+          stroke="#9ebdd0" stroke-width="1.5" fill="none"
+          stroke-dasharray="5 3" marker-end="url(#arrowhead-blue)"/>
+    <path d="M 430 390 C 400 390, 380 345, 350 340"
+          stroke="#9ebdd0" stroke-width="1.5" fill="none"
+          stroke-dasharray="5 3" marker-end="url(#arrowhead-blue)"/>
+  </svg>
+
+</div>
+
+</body>
+</html>

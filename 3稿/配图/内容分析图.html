@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>教学内容分析图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#fff;font-family:'Microsoft YaHei','PingFang SC','SimHei',sans-serif;
+  display:flex;justify-content:center;padding:24px 16px;
+}
+.container{max-width:760px;width:100%}
+h2{text-align:center;font-size:16px;color:#1a3a5c;letter-spacing:2px;margin-bottom:4px}
+.sub{text-align:center;font-size:11px;color:#8aa;margin-bottom:16px}
+
+/* ===== Table layout ===== */
+.table{width:100%;border-collapse:separate;border-spacing:10px 8px}
+
+/* Column widths */
+.col-materials{width:40%}
+.col-questions{width:28%}
+.col-closure{width:32%}
+
+/* Header cells */
+.th-cell{
+  padding:8px 6px;text-align:center;color:#fff;font-weight:bold;
+  font-size:13px;letter-spacing:1px;border-radius:5px 5px 0 0;
+}
+.th-materials{background:#1a5276}
+.th-questions{background:#2c3e50}
+.th-closure{background:#8e44ad}
+
+/* Tier cells */
+.tier-cell{
+  background:#fafcfd;border-radius:5px;overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);vertical-align:top;
+}
+.tier-head{
+  text-align:center;padding:7px 6px;color:#fff;font-size:12px;
+  font-weight:bold;letter-spacing:.5px;
+}
+.tier-body{padding:8px 8px;text-align:center}
+
+/* Item tags */
+.tier-tag{
+  display:inline-block;padding:3px 7px;border-radius:3px;
+  font-size:11px;font-weight:bold;margin:2px 2px;line-height:1.5;
+}
+.tag-blue{background:#e8f4f8;color:#1f6f8b}
+.tag-orange{background:#fef5ee;color:#d35400}
+.tag-green{background:#eafaf1;color:#1e7e34}
+
+/* Tier head colors */
+.hd-blue{background:#2e86c1}
+.hd-orange{background:#e67e22}
+.hd-green{background:#27ae60}
+
+/* Question cell */
+.q-cell{
+  background:#fafcfd;border-radius:5px;overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);vertical-align:top;
+}
+.q-head{
+  text-align:center;padding:7px 6px;color:#fff;font-size:12px;
+  font-weight:bold;letter-spacing:.5px;
+}
+.q-body{
+  padding:12px 8px;text-align:center;display:flex;
+  align-items:center;justify-content:center;min-height:70px;
+}
+.q-main{
+  font-size:15px;font-weight:bold;color:#1a3a5c;letter-spacing:1px;
+}
+.q-sub{
+  font-size:13px;font-weight:bold;margin-left:4px;
+}
+
+/* Closure cell */
+.clos-cell{
+  background:#fafcfd;border-radius:5px;overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);vertical-align:middle;
+}
+.clos-body{text-align:center;padding:14px 10px}
+.clos-tag{
+  display:inline-block;padding:8px 16px;border-radius:20px;color:#fff;
+  font-size:22px;font-weight:bold;letter-spacing:2px;margin:6px 0;
+}
+.clos-arrow{font-size:20px;color:#ccc;margin:3px 0}
+.clos-desc{font-size:11px;color:#888;letter-spacing:.5px}
+
+.tag-know{background:#2e86c1}
+.tag-worry{background:#e67e22}
+.tag-act{background:#27ae60}
+
+/* Bottom */
+.bottom-line{
+  margin-top:14px;text-align:center;font-size:13px;
+  color:#1a3a5c;font-weight:bold;letter-spacing:1px;
+}
+.bottom-line .arrow{color:#bbb;margin:0 8px}
+
+@media print{body{padding:4px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h2>教学内容分析图</h2>
+  <div class="sub">第七章第一节 坚持以军事安全为保障 —— 三层递进逻辑与课堂"三问"主线</div>
+
+  <table class="table">
+
+    <!-- Header row -->
+    <tr>
+      <th class="th-cell th-materials col-materials">教材逻辑</th>
+      <th class="th-cell th-questions col-questions">课堂主线</th>
+      <th class="th-cell th-closure col-closure">认知闭环</th>
+    </tr>
+
+    <!-- Tier 1: 科学内涵 / 第一问 -->
+    <tr>
+      <td class="tier-cell">
+        <div class="tier-head hd-blue">科学内涵（是什么）</div>
+        <div class="tier-body">
+          <span class="tier-tag tag-blue">党对军队绝对领导</span>
+          <span class="tier-tag tag-blue">备战打仗能力</span>
+          <span class="tier-tag tag-blue">中国特色强军之路</span>
+          <span class="tier-tag tag-blue">富国与强军相统一</span>
+        </div>
+      </td>
+      <td class="q-cell">
+        <div class="q-head hd-blue">第一问</div>
+        <div class="q-body">
+          <span class="q-main">强军之道，<span class="q-sub" style="color:#2e86c1">道谓何意</span></span>
+        </div>
+      </td>
+      <td class="clos-cell" rowspan="3">
+        <div class="clos-body">
+          <div>
+            <span class="clos-tag tag-know">知</span>
+            <div class="clos-desc">建构理论认知</div>
+          </div>
+          <div class="clos-arrow">↓</div>
+          <div>
+            <span class="clos-tag tag-worry">忧</span>
+            <div class="clos-desc">唤醒忧患意识</div>
+          </div>
+          <div class="clos-arrow">↓</div>
+          <div>
+            <span class="clos-tag tag-act">行</span>
+            <div class="clos-desc">转化为战位行动</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Tier 2: 风险挑战 / 第二问 -->
+    <tr>
+      <td class="tier-cell">
+        <div class="tier-head hd-orange">风险挑战（为什么）</div>
+        <div class="tier-body">
+          <span class="tier-tag tag-orange">台海局势</span>
+          <span class="tier-tag tag-orange">国际战略格局演变</span>
+          <span class="tier-tag tag-orange">世界新军事革命</span>
+        </div>
+      </td>
+      <td class="q-cell">
+        <div class="q-head hd-orange">第二问</div>
+        <div class="q-body">
+          <span class="q-main">安危之患，<span class="q-sub" style="color:#e67e22">患从何来</span></span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Tier 3: 途径方法 / 第三问 -->
+    <tr>
+      <td class="tier-cell">
+        <div class="tier-head hd-green">途径方法（怎么办）</div>
+        <div class="tier-body">
+          <span class="tier-tag tag-green">加强军队党的建设</span>
+          <span class="tier-tag tag-green">加强练兵备战</span>
+          <span class="tier-tag tag-green">加强军事治理</span>
+          <span class="tier-tag tag-green">巩固一体化战略体系</span>
+        </div>
+      </td>
+      <td class="q-cell">
+        <div class="q-head hd-green">第三问</div>
+        <div class="q-body">
+          <span class="q-main">固本之路，<span class="q-sub" style="color:#27ae60">路向何方</span></span>
+        </div>
+      </td>
+    </tr>
+
+  </table>
+
+  <div class="bottom-line">
+    教材逻辑<span class="arrow">→</span>课堂主线<span class="arrow">→</span>认知闭环<span class="arrow">→</span>国家安全能力体系
+  </div>
+
+</div>
+
+</body>
+</html>

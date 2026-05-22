@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>教学流程图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#fff;font-family:'Microsoft YaHei','PingFang SC','SimHei',sans-serif;
+  display:flex;justify-content:center;padding:16px 10px;
+}
+.container{max-width:760px;width:100%}
+.table{width:100%;border-collapse:collapse}
+
+/* ===== Title row ===== */
+.title-row td{
+  padding:6px 8px;font-size:14px;font-weight:bold;color:#1a3a5c;
+  text-align:center;letter-spacing:2px;background:#fff;
+}
+
+/* ===== Section headers ===== */
+.sec-hd{
+  padding:5px 8px;font-size:12px;color:#fff;font-weight:bold;
+  letter-spacing:1px;text-align:center;
+}
+.hd-implement{background:#1a5276}
+.hd-difficulty{background:#e67e22}
+.hd-evaluation{background:#8e44ad}
+
+/* ===== Content cells ===== */
+td{vertical-align:top;line-height:1.55}
+
+/* Stage cell: vertical text, large, light color */
+.cell-stage-v{
+  text-align:center;font-weight:bold;letter-spacing:2px;
+  padding:8px 4px;font-size:15px;color:#fff;
+  writing-mode:vertical-lr;line-height:1.3;
+}
+.bg-pre-v{background:#7eaac8}
+.bg-mid-v{background:#3da5b8}
+.bg-post-v{background:#5dba90}
+
+.cell-link{text-align:center;font-weight:bold;font-size:11px;color:#1a3a5c;padding:5px 6px}
+.cell-task{color:#444;font-size:11px;padding:5px 7px}
+.cell-diff{color:#555;font-size:11px;padding:6px 8px;line-height:1.7}
+.cell-eval{color:#555;font-size:11px;padding:6px 8px;line-height:1.7}
+
+/* Row light backgrounds */
+.r-pre td.cell-link{background:#f5f6f8}
+.r-pre td.cell-task{background:#f5f6f8}
+.r-s1 td.cell-link{background:#fafcfd}
+.r-s1 td.cell-task{background:#fafcfd}
+.r-s2 td.cell-link{background:#f8fafc}
+.r-s2 td.cell-task{background:#f8fafc}
+.r-s3 td.cell-link{background:#fafcfd}
+.r-s3 td.cell-task{background:#fafcfd}
+.r-s4 td.cell-link{background:#f8fafc}
+.r-s4 td.cell-task{background:#f8fafc}
+.r-post td.cell-link{background:#f5faf7}
+.r-post td.cell-task{background:#f5faf7}
+
+.r-diff td.cell-diff{background:#fef9f3}
+.r-eval td.cell-eval{background:#faf8fc}
+
+/* Arrow */
+.arrow{color:#e67e22;font-size:10px}
+
+/* Eval tag */
+.eval-tag{
+  display:inline-block;padding:2px 6px;border-radius:8px;
+  font-size:10px;font-weight:bold;margin:2px 2px;
+}
+.et-diag{background:#dbeafe;color:#1e40af}
+.et-proc{background:#fef3c7;color:#b45309}
+.et-sum{background:#d1fae5;color:#065f46}
+
+/* Divider */
+.hr{border:none;border-top:1px dashed #dde;margin:4px 0}
+
+/* Step number */
+.step-num{display:inline-block;width:15px;height:15px;border-radius:50%;
+  background:#1f6f8b;color:#fff;font-size:10px;text-align:center;line-height:15px;margin-right:2px;}
+
+@media print{body{padding:3px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <table class="table">
+
+    <!-- ===== Row 1: 总标题 ===== -->
+    <tr class="title-row">
+      <td colspan="5">教学实施流程</td>
+    </tr>
+
+    <!-- ===== Row 2: 三大板块标题 ===== -->
+    <tr>
+      <th class="sec-hd hd-implement" colspan="3">教学实施过程</th>
+      <th class="sec-hd hd-difficulty" style="width:26%">教学重难点</th>
+      <th class="sec-hd hd-evaluation" style="width:20%">全过程评价</th>
+    </tr>
+
+    <!-- ===== 课前 ===== -->
+    <tr class="r-pre">
+      <td class="cell-stage-v bg-pre-v" style="width:8%" rowspan="1">课前<br>预学</td>
+      <td class="cell-link" style="width:13%">AI诊断 · 三问定教</td>
+      <td class="cell-task" style="width:33%">
+        <span class="step-num">1</span>AI"蓝盾"推送微课+前测+AI微电影《致远归航》<br>
+        <span class="step-num">2</span>自动汇总学情数据（正确率+困惑词云+弹幕高频词）<br>
+        <span class="step-num">3</span>教师据此微调课堂详略重心
+      </td>
+      <td class="cell-diff r-diff" rowspan="6">
+        <div>
+          <strong style="color:#d35400">▼ 教学重点</strong><br>
+          党对军队绝对领导是维护军事安全的根本所在，"灵魂·核心·方向·保障"四维一体的科学内涵体系<br>
+          <span class="arrow">↑ 战位探究·强军之道</span>
+          <span style="font-size:10px;color:#999">（三重逻辑+正反案例+时空坐标）</span>
+          <hr class="hr">
+          <strong style="color:#d35400">▼ 教学难点</strong><br>
+          将宏观国家安全战略转化为军士生个人战位行动<br>
+          <span class="arrow">↑ 战位探究（三级链接）</span><br>
+          <span class="arrow">↑ 战位砺兵（军事民主会）</span>
+          <span style="font-size:10px;color:#999">（宏观→中观→微观 + 身边即战位任务）</span>
+        </div>
+      </td>
+      <td class="cell-eval r-eval" rowspan="6">
+        <div>
+          <span class="eval-tag et-diag">诊断性</span>
+          <span style="font-size:11px">AI前测+困惑词云→定位认知起点</span>
+          <hr class="hr">
+          <span class="eval-tag et-proc">过程性</span>
+          <span style="font-size:11px">弹幕互动+小组汇报+方案制发</span>
+          <hr class="hr">
+          <span class="eval-tag et-sum">总结性</span>
+          <span style="font-size:11px">课后任务+跨组互评+档案袋</span>
+          <hr class="hr">
+          <span style="font-size:10px;color:#888">闭环：前测基线→过程数据→后测对比→增量报告</span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- ===== 课中·环节一 ===== -->
+    <tr class="r-s1">
+      <td class="cell-stage-v bg-mid-v" rowspan="4">课<br>中<br>45'</td>
+      <td class="cell-link">环节一 · 情境激活</td>
+      <td class="cell-task">
+        AI微电影→头脑风暴"超时空战胜敌人的关键"<br>
+        发布"三问"框架：强军之道·安危之患·固本之路
+      </td>
+    </tr>
+
+    <!-- ===== 课中·环节二 ===== -->
+    <tr class="r-s2">
+      <td class="cell-link">环节二 · 战位探究</td>
+      <td class="cell-task">
+        <b>强军之道(14')</b> 三重逻辑讲透党指挥枪+两难设问+时空坐标<br>
+        <b>安危之患(3')</b> 联合利剑演习剥洋葱式串讲三重风险<br>
+        <b>固本之路(3')</b> 四途径框架+《军士暂行条例》小切口
+      </td>
+    </tr>
+
+    <!-- ===== 课中·环节三 ===== -->
+    <tr class="r-s3">
+      <td class="cell-link">环节三 · 战位砺兵</td>
+      <td class="cell-task">
+        军事民主会·四战斗小组：铸魂→政治素养清单 | 胜战→课表对标战斗力 | 治军→区队治理优化 | 融合→军民融合案例
+      </td>
+    </tr>
+
+    <!-- ===== 课中·环节四 ===== -->
+    <tr class="r-s4">
+      <td class="cell-link">环节四 · 战位讲评</td>
+      <td class="cell-task">
+        点评各组→回扣核心悬念→梳理"道→患→路"框架→"课堂→战场"升华
+      </td>
+    </tr>
+
+    <!-- ===== 课后 ===== -->
+    <tr class="r-post">
+      <td class="cell-stage-v bg-post-v">课后<br>延伸</td>
+      <td class="cell-link">一步延伸 · 跨组互评</td>
+      <td class="cell-task">
+        铸魂→《七日铸魂日志》| 胜战→《课表即战表》| 治军→《治理提案》| 融合→《融合图鉴》<br>
+        跨组浏览互评+第16周"战后总结"→汇编入档案袋
+      </td>
+      <td class="cell-diff r-diff" style="font-size:10px;color:#ccc;text-align:center">—</td>
+      <td class="cell-eval r-eval" style="font-size:10px;color:#ccc;text-align:center">—</td>
+    </tr>
+
+  </table>
+
+</div>
+
+</body>
+</html>

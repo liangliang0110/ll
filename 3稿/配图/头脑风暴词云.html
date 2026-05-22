@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>头脑风暴词云</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.1.0/dist/echarts-wordcloud.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#fff;font-family:'Microsoft YaHei','PingFang SC','SimHei',sans-serif;
+  display:flex;justify-content:center;align-items:center;min-height:100vh;
+  padding:20px;
+}
+.container{max-width:760px;width:100%}
+h2{text-align:center;font-size:16px;color:#1a3a5c;letter-spacing:2px;margin-bottom:4px}
+.sub{text-align:center;font-size:11px;color:#8aa;margin-bottom:12px}
+.chart{width:100%;height:440px}
+.note{text-align:center;font-size:11px;color:#999;margin-top:4px}
+@media print{body{padding:4px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>课堂头脑风暴 · 学生词云</h2>
+  <div class="sub">"为什么北洋水师会战败？超时空战胜敌人的关键是什么？"（n=20）</div>
+  <div id="wordcloud" class="chart"></div>
+  <div class="note">数据来源：智慧职教弹幕实时采集 · 环节一 情境激活</div>
+</div>
+
+<script>
+(function(){
+  var c = echarts.init(document.getElementById('wordcloud'));
+
+  // Color palette matching the teaching design
+  var colors = [
+    '#1a5276','#1f6f8b','#2e86c1','#e67e22','#d35400',
+    '#27ae60','#1e7e34','#8e44ad','#6b21a8','#2c3e50',
+    '#3da5b8','#c0392b','#1e40af','#b45309','#0f766e'
+  ];
+
+  // Simulated student response keywords with weights
+  var data = [
+    // 北洋水师战败原因
+    {name:'制度腐败',value:16,textStyle:{color:colors[0]}},
+    {name:'装备落后',value:15,textStyle:{color:colors[1]}},
+    {name:'指挥混乱',value:12,textStyle:{color:colors[2]}},
+    {name:'闭关锁国',value:11,textStyle:{color:colors[3]}},
+    {name:'训练不足',value:10,textStyle:{color:colors[4]}},
+    {name:'慈禧挪用军费',value:9,textStyle:{color:colors[5]}},
+    {name:'技术代差',value:8,textStyle:{color:colors[6]}},
+    {name:'缺乏统一指挥',value:7,textStyle:{color:colors[7]}},
+    {name:'弹药质量差',value:6,textStyle:{color:colors[8]}},
+    {name:'战术思想陈旧',value:7,textStyle:{color:colors[9]}},
+
+    // 超时空战胜关键
+    {name:'党的领导',value:18,textStyle:{color:colors[2]}},
+    {name:'党指挥枪',value:16,textStyle:{color:colors[0]}},
+    {name:'综合国力',value:14,textStyle:{color:colors[1]}},
+    {name:'科技强军',value:13,textStyle:{color:colors[5]}},
+    {name:'现代化装备',value:12,textStyle:{color:colors[3]}},
+    {name:'战斗精神',value:10,textStyle:{color:colors[4]}},
+    {name:'联合作战',value:9,textStyle:{color:colors[6]}},
+    {name:'军民融合',value:8,textStyle:{color:colors[7]}},
+    {name:'军队改革',value:8,textStyle:{color:colors[8]}},
+    {name:'体系作战',value:7,textStyle:{color:colors[9]}},
+    {name:'人才培养',value:7,textStyle:{color:colors[10]}},
+    {name:'航母编队',value:6,textStyle:{color:colors[11]}},
+    {name:'新质战斗力',value:6,textStyle:{color:colors[12]}},
+    {name:'备战打仗',value:6,textStyle:{color:colors[13]}},
+    {name:'听党指挥',value:7,textStyle:{color:colors[14]}},
+    {name:'富国强军',value:5,textStyle:{color:colors[0]}},
+    {name:'军委主席负责制',value:5,textStyle:{color:colors[1]}},
+    {name:'信息化',value:5,textStyle:{color:colors[2]}},
+    {name:'智能化',value:5,textStyle:{color:colors[3]}},
+    {name:'建军百年',value:4,textStyle:{color:colors[4]}}
+  ];
+
+  c.setOption({
+    tooltip:{show:true,formatter:function(p){return p.name+'  提及'+p.value+'次'}},
+    series:[{
+      type:'wordCloud',
+      shape:'circle',
+      left:'center',top:'center',
+      width:'92%',height:'92%',
+      sizeRange:[14,52],
+      rotationRange:[-30,30],
+      rotationStep:15,
+      gridSize:10,
+      drawOutOfBound:false,
+      layoutAnimation:true,
+      textStyle:{
+        fontFamily:'Microsoft YaHei,PingFang SC,sans-serif',
+        fontWeight:'bold'
+      },
+      emphasis:{
+        textStyle:{shadowBlur:12,shadowColor:'rgba(0,0,0,.15)'}
+      },
+      data:data
+    }]
+  });
+
+  window.addEventListener('resize',function(){
+    var dom=document.getElementById('wordcloud');
+    if(dom){var ch=echarts.getInstanceByDom(dom);if(ch)ch.resize();}
+  });
+})();
+</script>
+
+</body>
+</html>

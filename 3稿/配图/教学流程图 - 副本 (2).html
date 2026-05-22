@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>教学流程图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#f8f9fa;font-family:'Microsoft YaHei','PingFang SC','SimHei',sans-serif;
+  display:flex;justify-content:center;padding:20px 12px;
+}
+.container{max-width:780px;width:100%}
+.table{width:100%;border-collapse:separate;border-spacing:6px 5px}
+
+/* Title */
+.title-cell{
+  text-align:center;padding:4px 0 10px;
+  font-size:16px;font-weight:bold;color:#1a3a5c;letter-spacing:3px;
+}
+
+/* Section headers */
+.sec-hd{
+  padding:7px 10px;font-size:13px;color:#fff;font-weight:bold;
+  letter-spacing:2px;text-align:center;border-radius:6px;
+}
+.hd-implement{background:#1a5276}
+.hd-difficulty{background:#e67e22}
+.hd-evaluation{background:#8e44ad}
+
+/* Stage badge - pill shape */
+.stage-pill{
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 6px;border-radius:10px;
+  color:#fff;font-size:15px;font-weight:bold;letter-spacing:3px;
+  writing-mode:vertical-lr;margin:0 auto;
+}
+.pill-pre{background:#7eaac8;min-height:60px}
+.pill-mid{background:#3da5b8}
+.pill-post{background:#5dba90;min-height:60px}
+
+/* Content cells */
+.cell-link{
+  text-align:center;font-weight:bold;font-size:12px;color:#1a3a5c;
+  padding:8px 8px;border-radius:6px;line-height:1.6;
+}
+.cell-task{
+  color:#333;font-size:13px;padding:8px 10px;border-radius:6px;line-height:1.7;
+}
+
+/* Border colors match stage pills */
+.bd-pre .cell-link, .bd-pre .cell-task{border:1px solid #b2c8da}
+.bd-mid .cell-link, .bd-mid .cell-task{border:1px solid #8dc8d5}
+.bd-post .cell-link, .bd-post .cell-task{border:1px solid #8ec8aa}
+.cell-diff{
+  color:#555;font-size:12px;padding:8px 10px;border-radius:6px;line-height:1.8;
+}
+.cell-eval{
+  color:#555;font-size:12px;padding:8px 10px;border-radius:6px;line-height:1.8;
+}
+
+/* Row light backgrounds */
+.r-pre .cell-link{background:#eef2f7}
+.r-pre .cell-task{background:#eef2f7}
+.r-s1 .cell-link{background:#f6f8fb}
+.r-s1 .cell-task{background:#f6f8fb}
+.r-s2 .cell-link{background:#eef3f7}
+.r-s2 .cell-task{background:#eef3f7}
+.r-s3 .cell-link{background:#f6f8fb}
+.r-s3 .cell-task{background:#f6f8fb}
+.r-s4 .cell-link{background:#eef3f7}
+.r-s4 .cell-task{background:#eef3f7}
+.r-post .cell-link{background:#eef6f1}
+.r-post .cell-task{background:#eef6f1}
+
+.r-diff .cell-diff{background:#fef9f3}
+.r-eval .cell-eval{background:#faf8fc}
+
+/* Arrow */
+.arrow{color:#e67e22;font-size:11px}
+
+/* Eval tag */
+.eval-tag{
+  display:inline-block;padding:3px 8px;border-radius:10px;
+  font-size:11px;font-weight:bold;margin:2px 3px;
+}
+.et-diag{background:#dbeafe;color:#1e40af}
+.et-proc{background:#fef3c7;color:#b45309}
+.et-sum{background:#d1fae5;color:#065f46}
+
+/* Divider */
+.hr{border:none;border-top:1px dashed #ddd;margin:5px 0}
+
+/* Vertex pill - for 环节 labels inside 课中 */
+.vertex-label{
+  display:inline-block;padding:2px 10px;border-radius:10px;
+  background:#1a527620;color:#1a5276;font-size:11px;font-weight:bold;
+  margin-bottom:2px;
+}
+
+@media print{body{background:#fff;padding:4px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <table class="table">
+
+    <!-- Title -->
+    <tr>
+      <td class="title-cell" colspan="5">教学实施流程</td>
+    </tr>
+
+    <!-- Section headers -->
+    <tr>
+      <th class="sec-hd hd-implement" colspan="3">教学实施过程</th>
+      <th class="sec-hd hd-difficulty" style="width:25%">教学重难点</th>
+      <th class="sec-hd hd-evaluation" style="width:21%">全过程评价</th>
+    </tr>
+
+    <!-- 课前 -->
+    <tr class="r-pre bd-pre">
+      <td style="width:7%;vertical-align:middle;padding:4px">
+        <div class="stage-pill pill-pre">课<br>前<br>预<br>学</div>
+      </td>
+      <td class="cell-link" style="width:13%">发布任务<br>AI诊断</td>
+      <td class="cell-task" style="width:34%">微课学习新知，前测诊断学情</td>
+      <td class="cell-diff r-diff" rowspan="6">
+        <strong style="color:#d35400">▼ 教学重点</strong><br>
+        党对军队绝对领导是维护军事安全的根本所在，"灵魂·核心·方向·保障"四维一体的科学内涵体系<br>
+        <span class="arrow">↑ 战位探究·强军之道</span>
+        <span style="font-size:10px;color:#999">（三重逻辑+正反案例+时空坐标）</span>
+        <hr class="hr">
+        <strong style="color:#d35400">▼ 教学难点</strong><br>
+        将宏观国家安全战略转化为军士生个人战位行动<br>
+        <span class="arrow">↑ 战位探究（三级链接）</span><br>
+        <span class="arrow">↑ 战位砺兵（军事民主会）</span>
+        <span style="font-size:10px;color:#999">（宏观→中观→微观 + 身边即战位任务）</span>
+      </td>
+      <td class="cell-eval r-eval" rowspan="6">
+        <span class="eval-tag et-diag">诊断性</span>
+        <span>AI前测+困惑词云，定位认知起点</span>
+        <hr class="hr">
+        <span class="eval-tag et-proc">过程性</span>
+        <span>弹幕互动+小组汇报，方案制发展示</span>
+        <hr class="hr">
+        <span class="eval-tag et-sum">总结性</span>
+        <span>课后任务+跨组互评，档案袋汇总</span>
+        <hr class="hr">
+        <span style="font-size:10px;color:#888">闭环：前测基线→过程数据→后测对比→增量报告</span>
+      </td>
+    </tr>
+
+    <!-- 环节一 -->
+    <tr class="r-s1 bd-mid">
+      <td style="vertical-align:middle;padding:4px" rowspan="4">
+        <div class="stage-pill pill-mid">课<br>中<br>探<br>究</div>
+      </td>
+      <td class="cell-link">情境激活<br>设疑导入</td>
+      <td class="cell-task">微电影唤醒身份认同，头脑风暴激活思维</td>
+    </tr>
+
+    <!-- 环节二 -->
+    <tr class="r-s2 bd-mid">
+      <td class="cell-link">战位探究<br>讲授新课</td>
+      <td class="cell-task">三重逻辑讲透内涵，正反案例辩证思辨，剥洋葱串讲风险，框架贯通途径方法</td>
+    </tr>
+
+    <!-- 环节三 -->
+    <tr class="r-s3 bd-mid">
+      <td class="cell-link">战位砺兵<br>分组研讨</td>
+      <td class="cell-task">军事民主会分组研讨，四战斗小组制发方案</td>
+    </tr>
+
+    <!-- 环节四 -->
+    <tr class="r-s4 bd-mid">
+      <td class="cell-link">战位讲评<br>总结升华</td>
+      <td class="cell-task">回扣悬念揭晓答案，梳理框架战场升华</td>
+    </tr>
+
+    <!-- 课后 -->
+    <tr class="r-post bd-post">
+      <td style="vertical-align:middle;padding:4px">
+        <div class="stage-pill pill-post">课<br>后<br>延<br>伸</div>
+      </td>
+      <td class="cell-link">一步延伸<br>跨组互评</td>
+      <td class="cell-task">课后任务深化实践，互评分享汇编入档</td>
+      <td class="cell-diff r-diff" style="color:#ccc;text-align:center">—</td>
+      <td class="cell-eval r-eval" style="color:#ccc;text-align:center">—</td>
+    </tr>
+
+  </table>
+
+</div>
+
+</body>
+</html>
